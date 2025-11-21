@@ -1,7 +1,39 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "openweathersdk"
 version = "0.1.0"
-description = "Add your description here"
+description = "A Python SDK for interacting with the OpenWeather API"
 readme = "README.md"
-requires-python = ">=3.11"
-dependencies = []
+requires-python = ">=3.8"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+dependencies = [
+    "requests>=2.25.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/tendryAxel/openweathersdk"
+Documentation = "https://github.com/tendryAxel/openweathersdk#readme"
+Issues = "https://github.com/tendryAxel/openweathersdk/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-cov>=2.0",
+    "black>=21.5b2",
+    "isort>=5.0",
+    "mypy>=0.812",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --cov=openweathersdk --cov-report=term-missing"
+
+[metadata]
+include_package_data = true
+zip_safe = false
